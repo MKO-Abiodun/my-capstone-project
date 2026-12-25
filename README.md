@@ -34,6 +34,28 @@ npm run oversell
 The demo runs 50 booking attempts for one seat and reports the successful and
 sold-out requests. Build acceptance criteria are in [docs/build-5.md](docs/build-5.md).
 
+## Build 6
+
+The browser frontend is plain HTML, CSS and JavaScript in `public/`. Start the
+server and open `http://localhost:3000/index.html` to browse mock events,
+choose tickets and complete a mock checkout.
+
+```powershell
+npm start
+```
+
+Build 6 acceptance criteria are in [docs/build-6.md](docs/build-6.md).
+
+## Build 7
+
+The app now uses bearer-token authentication for protected API operations. Set
+`TOKEN_SECRET` (or `JWT_SECRET`) before starting a production server. Signup,
+login, the attendee ticket screen, and organizer dashboard are available at:
+
+- `http://localhost:3000/login.html`
+- `http://localhost:3000/tickets.html`
+- `http://localhost:3000/organizer.html`
+
 ## Project structure
 
 - `src/domain/`: business rules and validation

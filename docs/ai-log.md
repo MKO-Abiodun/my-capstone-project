@@ -35,3 +35,15 @@
 - **Asked:** Apply the documented separation of HTTP routes, services, domain rules, repositories, and persistence.
 - **Came back:** Domain use cases had been delegated to repository methods, API routing constructed default infrastructure, and the payment adapter lived in a generic `lib` folder.
 - **Review and changes:** Moved event and booking decisions into services using domain rules; repositories now expose persistence operations, API routing receives its dependencies, and the mock gateway lives under `src/gateways/`.
+
+## Build 6
+
+- **Asked:** Add the Build 6 frontend on mock data, with browse/filter screens, ticket checkout, a countdown, mock payment, accessibility, and an AI log entry.
+- **Came back:** Added plain HTML/CSS/ES module pages, a mock data module, a centralized API module, sold-out and declined-payment handling, and Build 6 documentation.
+- **Review and changes:** Kept all browser data access behind `public/js/api.js`, used text nodes and DOM construction instead of `innerHTML`, and formatted whole cents through one shared UI function.
+
+## Build 7
+
+- **Asked:** Implement signup/login, password hashing, HS256 tokens, role and ownership authorization, real frontend API calls, and Build 7 pages/tests.
+- **Came back:** Added scrypt password storage, signed expiring bearer tokens, auth and guard modules, repository-backed users/bookings, attendee and organizer authorization, fetch-based frontend modules, login/my-tickets/organizer screens, and Build 7 tests.
+- **Review and changes:** Removed password values from signup/login responses and never return password hashes. A development-only token secret is retained only as a fallback; deployments should set `TOKEN_SECRET` or `JWT_SECRET`. Booking reads/cancels use not-found responses for another attendee, while organizer mutations require event ownership.

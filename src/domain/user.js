@@ -1,6 +1,6 @@
 import { DomainError } from './errors.js';
 
-export const USER_ROLES = Object.freeze(['organizer', 'attendee', 'admin']);
+export const USER_ROLES = Object.freeze(['organizer', 'attendee', 'staff', 'admin']);
 
 export function createUser({ id, name, role } = {}) {
   const finalId = typeof id === 'string' ? id.trim() : '';

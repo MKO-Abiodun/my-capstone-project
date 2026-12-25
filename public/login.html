@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login - Event Tickets</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/index.html">Event Tickets</a>
+    <nav class="nav"><a href="/index.html">Events</a></nav>
+  </header>
+  <main class="container">
+    <h1>Account</h1>
+    <section class="form-card">
+      <h2>Sign up</h2>
+      <form id="signup" class="stack-form">
+        <label>Email<input name="email" type="email" required></label>
+        <label>Password<input name="password" type="password" minlength="8" required></label>
+        <label>Role<select name="role"><option value="attendee">Attendee</option><option value="organizer">Organizer</option><option value="staff">Staff</option></select></label>
+        <button class="button" type="submit">Create account</button>
+      </form>
+    </section>
+    <section class="form-card">
+      <h2>Log in</h2>
+      <form id="login" class="stack-form">
+        <label>Email<input name="email" type="email" required></label>
+        <label>Password<input name="password" type="password" required></label>
+        <button class="button" type="submit">Log in</button>
+      </form>
+    </section>
+    <p id="status" role="status" aria-live="polite"></p>
+  </main>
+  <script type="module" src="/js/pages/login.js"></script>
+</body>
+</html>

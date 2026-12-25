@@ -32,9 +32,7 @@ test('OpenAPI document describes the implemented HTTP endpoints', () => {
     '/health',
     '/openapi.json',
   ]);
-  assert.ok(openapi.paths['/api/bookings'].post.parameters.some(
-    parameter => parameter.name === 'x-user-id' && parameter.required
-  ));
+  assert.deepEqual(openapi.paths['/api/bookings'].post.security, [{ bearerAuth: [] }]);
 });
 
 test('HTTP server serves the OpenAPI document for Scalar', async t => {

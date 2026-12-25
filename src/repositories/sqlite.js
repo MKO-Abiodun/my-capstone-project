@@ -69,10 +69,16 @@ function withTransaction(database, operation) {
 
 function insertUser(database, user) {
   database.prepare(`
-    INSERT INTO users (id, name, role)
-    VALUES (?, ?, ?)
+    INSERT INTO users (id, name, email, password_hash, role)
+    VALUES (?, ?, ?, ?, ?)
     ON CONFLICT(id) DO NOTHING
-  `).run(user.id, user.name, user.role);
+  `).run(
+    user.id,
+    user.name,
+    user.email ?? null,
+    user.passwordHash ?? null,
+    user.role
+  );
 }
 
 export function createSqliteRepository(database = createDatabase()) {
@@ -106,6 +112,17 @@ export function createSqliteRepository(database = createDatabase()) {
       WHERE b.reference = ?
     `).get(reference);
     return mapBooking(row);
+  }
+
+  function mapUser(row) {
+    if (!row) return undefined;
+    return {
+      id: row.id,
+      name: row.name,
+      email: row.email,
+      role: row.role,
+      passwordHash: row.password_hash,
+    };
   }
 
   return {
@@ -198,6 +215,31 @@ export function createSqliteRepository(database = createDatabase()) {
 
     async getBookingByReference(reference) {
       return getBookingByReference(reference);
+    },
+    async listBookingsByUser(userId) {
+      const rows = database.prepare(`
+        SELECT b.*, u.name AS user_name
+        FROM bookings b
+        JOIN users u ON u.id = b.user_id
+        WHERE b.user_id = ?
+        ORDER BY b.created_at
+      `).all(userId);
+      return rows.map(mapBooking);
+    },
+    async saveUser(user) {
+      database.prepare(`
+        INSERT INTO users (id, name, email, password_hash, role)
+        VALUES (?, ?, ?, ?, ?)
+      `).run(user.id, user.name, user.email, user.passwordHash, user.role);
+      return user;
+    },
+    async findUserByEmail(email) {
+      const row = database.prepare('SELECT * FROM users WHERE email = ?').get(email);
+      return mapUser(row);
+    },
+    async findUserById(userId) {
+      const row = database.prepare('SELECT * FROM users WHERE id = ?').get(userId);
+      return mapUser(row);
     },
 
     async markBookingPaid(reference) {

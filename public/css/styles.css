@@ -1,0 +1,101 @@
+:root {
+  color-scheme: light;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #172033;
+  background: #f4f6fb;
+}
+
+* { box-sizing: border-box; }
+
+body { margin: 0; }
+
+.site-header {
+  padding: 1rem max(1rem, calc((100% - 1100px) / 2));
+  background: #172033;
+}
+
+.brand { color: white; font-weight: 800; text-decoration: none; }
+.site-header { display: flex; align-items: center; justify-content: space-between; }
+.nav { display: flex; gap: 1rem; }
+.nav a { color: white; }
+.form-card, .dashboard-card { max-width: 620px; margin: 1rem 0; padding: 1.25rem; background: white; border-radius: 12px; }
+.stack-form { display: grid; gap: 0.75rem; }
+.booking-card { margin: 1rem 0; padding: 1rem; background: white; border-radius: 12px; }
+
+.container { max-width: 1100px; margin: 0 auto; padding: 2rem 1rem 4rem; }
+
+.filters {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+  padding: 1rem;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 18px rgb(23 32 51 / 8%);
+}
+
+.field, .booking-form, .payment-form {
+  display: grid;
+  gap: 0.4rem;
+  align-content: start;
+}
+
+label { font-weight: 700; }
+
+input, select {
+  min-height: 42px;
+  width: 100%;
+  border: 1px solid #abb4c5;
+  border-radius: 7px;
+  padding: 0.55rem 0.7rem;
+  background: white;
+  color: inherit;
+}
+
+.event-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+}
+
+.event-card, .tier-card, .checkout {
+  padding: 1.25rem;
+  background: white;
+  border: 1px solid #dde2ec;
+  border-radius: 12px;
+  box-shadow: 0 4px 18px rgb(23 32 51 / 6%);
+}
+
+.tier-card { margin-top: 1rem; }
+.price { font-size: 1.1rem; font-weight: 800; }
+.sold-out { color: #a11d31; font-weight: 800; }
+.availability { color: #236140; font-weight: 700; }
+.error { color: #a11d31; font-weight: 700; }
+.countdown { font-size: 1.1rem; font-weight: 800; }
+
+.button {
+  display: inline-block;
+  border: 0;
+  border-radius: 7px;
+  padding: 0.65rem 1rem;
+  background: #3157d5;
+  color: white;
+  font-weight: 800;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+}
+
+.button:disabled { background: #7d879c; cursor: not-allowed; }
+.back-link { display: inline-block; margin-bottom: 1rem; }
+.checkout { margin-top: 2rem; }
+.payment-form { max-width: 420px; margin-top: 1rem; }
+
+@media (max-width: 800px) {
+  .filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 480px) {
+  .filters { grid-template-columns: 1fr; }
+}
