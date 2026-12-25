@@ -7,13 +7,7 @@ const errorResponse = {
   },
 };
 
-const userIdHeader = {
-  name: 'x-user-id',
-  in: 'header',
-  required: true,
-  description: 'Identifies the caller until authentication is added.',
-  schema: { type: 'string', minLength: 1 },
-};
+const bearerAuth = [{ bearerAuth: [] }];
 
 const jsonRequest = schema => ({
   required: true,
@@ -79,6 +73,7 @@ const openapi = {
         tags: ['Events'],
         summary: 'Create a draft event',
         operationId: 'createEvent',
+        security: bearerAuth,
         requestBody: jsonRequest({ $ref: '#/components/schemas/CreateEventRequest' }),
         responses: {
           '201': {
@@ -173,6 +168,7 @@ const openapi = {
         tags: ['Events'],
         summary: 'Add a ticket tier to an event',
         operationId: 'addTicketTier',
+        security: bearerAuth,
         parameters: [{
           name: 'id',
           in: 'path',
@@ -198,6 +194,7 @@ const openapi = {
         tags: ['Events'],
         summary: 'Publish an event',
         operationId: 'publishEvent',
+        security: bearerAuth,
         parameters: [{
           name: 'id',
           in: 'path',
@@ -222,6 +219,7 @@ const openapi = {
         tags: ['Events'],
         summary: 'Return an event to draft status',
         operationId: 'unpublishEvent',
+        security: bearerAuth,
         parameters: [{
           name: 'id',
           in: 'path',
@@ -245,7 +243,7 @@ const openapi = {
         tags: ['Bookings'],
         summary: 'Book tickets from a tier',
         operationId: 'createBooking',
-        parameters: [userIdHeader],
+        security: bearerAuth,
         requestBody: jsonRequest({ $ref: '#/components/schemas/CreateBookingRequest' }),
         responses: {
           '201': {
@@ -273,8 +271,8 @@ const openapi = {
             required: true,
             schema: { type: 'string', minLength: 1 },
           },
-          userIdHeader,
         ],
+        security: bearerAuth,
         requestBody: {
           required: false,
           content: {
@@ -307,8 +305,8 @@ const openapi = {
             required: true,
             schema: { type: 'string', minLength: 1 },
           },
-          userIdHeader,
         ],
+        security: bearerAuth,
         requestBody: {
           required: false,
           content: {
@@ -331,6 +329,13 @@ const openapi = {
     },
   },
   components: {
+    securitySchemes: {
+      bearerAuth: {
+        type: 'http',
+        scheme: 'bearer',
+        bearerFormat: 'JWT',
+      },
+    },
     schemas: {
       ErrorResponse: {
         type: 'object',
@@ -353,7 +358,7 @@ const openapi = {
         properties: {
           id: { type: 'string' },
           name: { type: 'string' },
-          role: { type: 'string', enum: ['organizer', 'attendee', 'admin'] },
+          role: { type: 'string', enum: ['organizer', 'attendee', 'staff', 'admin'] },
         },
       },
       CreateEventRequest: {

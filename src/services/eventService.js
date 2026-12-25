@@ -69,6 +69,23 @@ export function createEventService({ repository }) {
       const summaries = listEventSummaries(store, { publishedOnly: true });
       return searchEvents(summaries, criteria, sort);
     },
+    async getEvent(eventId) {
+      return repository.getEvent(eventId);
+    },
+    async getEventDetails(eventId) {
+      const event = await repository.getEvent(eventId);
+      if (!event) return undefined;
+      if (event.status !== 'published') return undefined;
+      const tiers = [];
+      for (const tierId of event.tierIds ?? []) {
+        const tier = await repository.getTier(tierId);
+        if (tier) tiers.push({
+          ...tier,
+          seatsLeft: tier.capacity - tier.sold,
+        });
+      }
+      return { ...event, tiers };
+    },
   };
 }
 

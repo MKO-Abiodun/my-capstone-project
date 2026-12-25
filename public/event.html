@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Event details</title>
+    <link rel="stylesheet" href="/css/styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/index.html">Event Tickets</a>
+    </header>
+    <main id="app" class="container">
+      <a class="back-link" href="/index.html">Back to events</a>
+      <p id="status" role="status" aria-live="polite"></p>
+      <section id="event-details"></section>
+      <section id="checkout" class="checkout" aria-labelledby="checkout-title" hidden></section>
+    </main>
+    <script type="module" src="/js/pages/event.js"></script>
+  </body>
+</html>

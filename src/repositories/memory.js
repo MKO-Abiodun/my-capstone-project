@@ -4,6 +4,8 @@ function createMemoryStore() {
     tiers: new Map(),
     bookings: new Map(),
     bookingsByReference: new Map(),
+    users: new Map(),
+    usersByEmail: new Map(),
   };
 }
 
@@ -13,6 +15,8 @@ export function createMemoryRepository(initialStore = createMemoryStore()) {
   store.tiers ??= new Map();
   store.bookings ??= new Map();
   store.bookingsByReference ??= new Map();
+  store.users ??= new Map();
+  store.usersByEmail ??= new Map();
 
   return {
     async saveEvent(event) {
@@ -59,6 +63,20 @@ export function createMemoryRepository(initialStore = createMemoryStore()) {
 
     async getBookingByReference(reference) {
       return store.bookingsByReference.get(reference);
+    },
+    async listBookingsByUser(userId) {
+      return [...store.bookings.values()].filter((booking) => booking.userId === userId);
+    },
+    async saveUser(user) {
+      store.users.set(user.id, user);
+      store.usersByEmail.set(user.email, user);
+      return user;
+    },
+    async findUserByEmail(email) {
+      return store.usersByEmail.get(email);
+    },
+    async findUserById(userId) {
+      return store.users.get(userId);
     },
 
     async markBookingPaid(reference) {

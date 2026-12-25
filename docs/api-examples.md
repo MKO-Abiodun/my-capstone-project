@@ -1,5 +1,15 @@
 # Build 4 API examples
 
+Protected requests use a bearer token:
+
+```bash
+curl -sS -X POST http://localhost:3000/api/auth/signup \
+  -H 'content-type: application/json' \
+  -d '{"email":"attendee@example.com","password":"password123","role":"attendee"}'
+```
+
+Use the returned `token` as `Authorization: Bearer <token>`.
+
 These curl examples cover the happy path in the in-memory API.
 
 ## Create an event
@@ -51,7 +61,7 @@ curl -sS -X POST http://localhost:3000/api/events/<event-id>/unpublish
 ```bash
 curl -sS -X POST http://localhost:3000/api/bookings \
   -H 'content-type: application/json' \
-  -H 'x-user-id: user-1' \
+  -H 'authorization: Bearer <token>' \
   -d '{
     "tierId": "<tier-id>",
     "quantity": 2
@@ -63,7 +73,7 @@ curl -sS -X POST http://localhost:3000/api/bookings \
 ```bash
 curl -sS -X POST http://localhost:3000/api/bookings/<reference>/pay \
   -H 'content-type: application/json' \
-  -H 'x-user-id: user-1' \
+  -H 'authorization: Bearer <token>' \
   -d '{
     "cardNumber": "4111 1111 1111 1111"
   }'
@@ -73,5 +83,5 @@ curl -sS -X POST http://localhost:3000/api/bookings/<reference>/pay \
 
 ```bash
 curl -sS -X POST http://localhost:3000/api/bookings/<reference>/cancel \
-  -H 'x-user-id: user-1'
+  -H 'authorization: Bearer <token>'
 ```

@@ -86,6 +86,8 @@ export function createApp({ publicDir = DEFAULT_PUBLIC_DIR, router = createRoute
 
 function mapDomainErrorStatus(code) {
   switch (code) {
+    case 'UNAUTHENTICATED':
+      return 401;
     case 'VALIDATION':
     case 'PAYMENT_DECLINED':
     case 'INVALID_TRANSITION':
@@ -94,6 +96,10 @@ function mapDomainErrorStatus(code) {
       return 400;
     case 'FORBIDDEN':
       return 403;
+    case 'EMAIL_TAKEN':
+      return 409;
+    case 'INVALID_CREDENTIALS':
+      return 401;
     case 'NOT_FOUND':
       return 404;
     default:

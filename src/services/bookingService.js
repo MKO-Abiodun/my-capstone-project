@@ -61,7 +61,7 @@ export function createBookingService({ repository, paymentGateway }) {
         throw new DomainError('NOT_FOUND', 'Booking not found');
       }
       if (booking.userId !== userId) {
-        throw new DomainError('FORBIDDEN', 'You can only cancel your own booking');
+        throw new DomainError('NOT_FOUND', 'Booking not found');
       }
       if (booking.status !== 'pending') {
         throw new DomainError('INVALID_TRANSITION', 'Only unpaid bookings can be cancelled');
@@ -81,6 +81,19 @@ export function createBookingService({ repository, paymentGateway }) {
         throw new DomainError('INVALID_TRANSITION', 'Booking status changed before cancellation');
       }
       return cancelled;
+    },
+    async getBooking(reference, { userId } = {}) {
+      const booking = await repository.getBookingByReference(reference);
+      if (!booking || booking.userId !== userId) {
+        throw new DomainError('NOT_FOUND', 'Booking not found');
+      }
+      return booking;
+    },
+    async listBookings({ userId } = {}) {
+      if (typeof repository.listBookingsByUser !== 'function') {
+        return [];
+      }
+      return repository.listBookingsByUser(userId);
     },
   };
 }
